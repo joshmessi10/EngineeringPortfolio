@@ -1,0 +1,140 @@
+<div class="overlay" (click)="onBackdrop($event)">
+  <div class="dialog" role="dialog" aria-modal="true" [attr.aria-label]="project().name">
+    <header class="dialog-head">
+      <div class="head-text">
+        <div class="badges">
+          <span [class]="typeClass()">{{ dict().projects.typeLabels[project().type] }}</span>
+          <span [class]="statusClass()">{{ dict().projects.statusLabels[project().status] }}</span>
+        </div>
+        <h2>{{ project().name }}</h2>
+        <p class="short">{{ content().short }}</p>
+      </div>
+      <button
+        class="close"
+        type="button"
+        (click)="close()"
+        [attr.aria-label]="dict().projects.close"
+      >
+        ✕
+      </button>
+    </header>
+
+    <div class="dialog-body">
+      <section class="block">
+        <h3>{{ sections().overview }}</h3>
+        <p>{{ content().overview }}</p>
+      </section>
+
+      <div class="two-col">
+        <section class="block">
+          <h3>{{ sections().challenge }}</h3>
+          <p>{{ content().challenge }}</p>
+        </section>
+        <section class="block">
+          <h3>{{ sections().solution }}</h3>
+          <p>{{ content().solution }}</p>
+        </section>
+      </div>
+
+      <div class="highlights">
+        @for (highlight of content().highlights; track highlight.label) {
+          <div class="highlight">
+            <strong>{{ highlight.value }}</strong>
+            <span>{{ highlight.label }}</span>
+          </div>
+        }
+      </div>
+
+      <section class="block">
+        <h3>{{ sections().architecture }}</h3>
+        <ol class="flow">
+          @for (step of project().flow; track step; let last = $last) {
+            <li>
+              <span class="flow-step">{{ step }}</span>
+              @if (!last) {
+                <span class="flow-arrow" aria-hidden="true">→</span>
+              }
+            </li>
+          }
+        </ol>
+        <p class="arch-text">{{ content().architecture }}</p>
+      </section>
+
+      <section class="block">
+        <h3>{{ sections().features }}</h3>
+        <ul class="feature-list">
+          @for (feature of content().features; track feature) {
+            <li>{{ feature }}</li>
+          }
+        </ul>
+      </section>
+
+      <section class="block">
+        <h3>{{ sections().technologies }}</h3>
+        <div class="tech-groups">
+          @for (group of project().techGroups; track group.key) {
+            <div class="tech-group">
+              <span class="tg-label">{{ dict().projects.techGroupLabels[group.key] }}</span>
+              <div class="tg-items">
+                @for (item of group.items; track item) {
+                  <span class="chip">{{ item }}</span>
+                }
+              </div>
+            </div>
+          }
+        </div>
+      </section>
+
+      @if (project().gallery.length) {
+        <section class="block">
+          <h3>{{ sections().gallery }}</h3>
+          <div class="gallery">
+            @for (slot of project().gallery; track slot.id; let i = $index) {
+              <app-project-image
+                [slot]="slot"
+                [slug]="project().slug"
+                [text]="galleryText(slot.id)"
+                (open)="openLightbox(i)"
+              />
+            }
+          </div>
+        </section>
+      }
+
+      <section class="block contribution">
+        <h3>{{ sections().contribution }}</h3>
+        <p>{{ content().contribution }}</p>
+        @if (project().collaborators.length) {
+          <p class="team">
+            <strong>{{ dict().projects.teamLabel }}:</strong>
+            {{ project().collaborators.join(' · ') }}
+          </p>
+        }
+      </section>
+
+      @if (project().links.length) {
+        <section class="block">
+          <h3>{{ sections().resources }}</h3>
+          <div class="links">
+            @for (link of project().links; track link.url) {
+              <a class="btn btn--ghost" [href]="link.url" target="_blank" rel="noopener noreferrer">
+                {{ dict().projects.linkLabels[link.kind] }}
+                <span aria-hidden="true">↗</span>
+              </a>
+            }
+          </div>
+        </section>
+      }
+    </div>
+  </div>
+
+  @if (lightboxIndex() !== null) {
+    <app-lightbox
+      [slots]="project().gallery"
+      [texts]="content().gallery"
+      [slug]="project().slug"
+      [index]="lightboxIndex()!"
+      (close)="lightboxIndex.set(null)"
+    />
+  }
+</div>

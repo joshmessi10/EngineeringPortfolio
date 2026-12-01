@@ -1,0 +1,47 @@
+<section id="projects" class="projects">
+  <div class="container">
+    <header class="section-head">
+      <p class="eyebrow">{{ dict().projects.eyebrow }}</p>
+      <h2>{{ dict().projects.title }}</h2>
+      <p class="section-desc">{{ dict().projects.description }}</p>
+    </header>
+
+    <div class="filters" role="tablist" [attr.aria-label]="dict().projects.title">
+      @for (item of filters(); track item.id) {
+        <button
+          type="button"
+          role="tab"
+          [attr.aria-selected]="filter() === item.id"
+          [class.active]="filter() === item.id"
+          (click)="setFilter(item.id)"
+        >
+          <span>{{ item.label }}</span>
+          <span class="count">{{ item.count }}</span>
+        </button>
+      }
+    </div>
+
+    <p class="result-line">
+      {{ dict().projects.showingPrefix }}
+      <strong>{{ resultCount() }}</strong>
+      {{ resultCount() === 1 ? dict().projects.projectSingular : dict().projects.projectPlural }}
+    </p>
+
+    @if (resultCount() > 0) {
+      <div class="project-grid">
+        @for (project of projects(); track project.id) {
+          <app-project-card [project]="project" />
+        }
+      </div>
+    } @else {
+      <div class="empty">
+        <p>{{ dict().projects.noProjects }}</p>
+        <span>{{ dict().projects.emptyAreaHint }}</span>
+      </div>
+    }
+  </div>
+
+  @if (expanded(); as project) {
+    <app-project-detail [project]="project" />
+  }
+</section>

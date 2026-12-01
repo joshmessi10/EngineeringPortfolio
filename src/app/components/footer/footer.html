@@ -1,0 +1,35 @@
+<footer class="footer">
+  <div class="container footer-grid">
+    <div class="footer-brand">
+      <span class="brand-mark">JL</span>
+      <strong>Josh López</strong>
+      <p>{{ dict().footer.tagline }}</p>
+    </div>
+
+    <nav class="footer-nav" [attr.aria-label]="dict().footer.sections">
+      <span class="footer-title">{{ dict().footer.sections }}</span>
+      @for (link of links(); track link.id) {
+        <a [href]="'#' + link.id" (click)="go(link.id, $event)">{{ link.label }}</a>
+      }
+    </nav>
+
+    <div class="footer-connect">
+      <span class="footer-title">{{ dict().footer.connect }}</span>
+      <a [href]="'mailto:' + profile.email">Email</a>
+      <a [href]="profile.github" target="_blank" rel="noopener noreferrer">{{
+        dict().contact.github
+      }}</a>
+      <a [href]="profile.linkedin" target="_blank" rel="noopener noreferrer">{{
+        dict().contact.linkedin
+      }}</a>
+    </div>
+  </div>
+
+  <div class="container footer-bottom">
+    <span>© {{ year }} Josh López. {{ dict().footer.rights }}</span>
+    <button type="button" (click)="toTop()">
+      {{ dict().footer.backToTop }}
+      <span aria-hidden="true">↑</span>
+    </button>
+  </div>
+</footer>

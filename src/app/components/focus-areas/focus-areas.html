@@ -1,0 +1,26 @@
+<section class="focus">
+  <div class="container">
+    <header class="section-head">
+      <p class="eyebrow">{{ dict().focus.eyebrow }}</p>
+      <h2>{{ dict().focus.title }}</h2>
+      <p class="section-desc">{{ dict().focus.description }}</p>
+    </header>
+
+    <div class="focus-grid">
+      @for (area of areas(); track area.id) {
+        <button class="focus-card" type="button" (click)="select(area.id)">
+          <span class="focus-top">
+            <span class="focus-index">{{ area.index }}</span>
+            <span class="focus-count" aria-hidden="true">{{ area.count }}</span>
+          </span>
+          <h3>{{ area.title }}</h3>
+          <p>{{ area.description }}</p>
+          <span class="focus-cta">
+            {{ dict().focus.cta }}
+            <span aria-hidden="true">→</span>
+          </span>
+        </button>
+      }
+    </div>
+  </div>
+</section>

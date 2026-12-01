@@ -1,0 +1,191 @@
+:host {
+  display: block;
+}
+
+.experience {
+  padding: 1rem 0 4.5rem;
+}
+
+.timeline {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  margin: 2rem 0 0;
+  padding: 0 0 0 1.75rem;
+  list-style: none;
+}
+
+.timeline::before {
+  content: '';
+  position: absolute;
+  top: 0.4rem;
+  bottom: 0.4rem;
+  left: 6px;
+  width: 2px;
+  background: linear-gradient(
+    to bottom,
+    var(--lime),
+    color-mix(in srgb, var(--border) 80%, transparent)
+  );
+  border-radius: 2px;
+}
+
+.timeline-item {
+  position: relative;
+}
+
+.marker {
+  position: absolute;
+  top: 1.35rem;
+  left: -1.75rem;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  border: 2px solid var(--bg);
+  background: var(--muted);
+  box-shadow: 0 0 0 2px var(--border);
+}
+
+.kind-work .marker {
+  background: #2f7d5b;
+}
+
+.kind-research .marker {
+  background: var(--blue);
+}
+
+.kind-publication .marker {
+  background: #6b4fd8;
+}
+
+.kind-leadership .marker {
+  background: #caa24a;
+}
+
+.kind-education .marker {
+  background: #3f8a9a;
+}
+
+.kind-award .marker {
+  background: #c97a4a;
+}
+
+.entry-card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+  padding: 1.15rem 1.25rem;
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  background: var(--surface);
+  transition:
+    border-color 0.2s ease,
+    transform 0.2s ease;
+}
+
+.entry-card:hover {
+  border-color: color-mix(in srgb, var(--lime) 55%, var(--border));
+  transform: translateX(3px);
+}
+
+.entry-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+}
+
+.kind {
+  padding: 0.22rem 0.55rem;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--ink) 6%, transparent);
+  font-family: var(--font-mono);
+  font-size: 0.62rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.period {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.03em;
+  color: var(--muted);
+}
+
+.entry-card h3 {
+  margin: 0.35rem 0 0;
+  font-size: 1.08rem;
+  letter-spacing: -0.015em;
+}
+
+.org {
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: color-mix(in srgb, var(--ink) 72%, var(--muted));
+}
+
+.desc {
+  font-size: 0.86rem;
+  color: var(--muted);
+  line-height: 1.55;
+}
+
+.bullets {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+  margin: 0.35rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.bullets li {
+  position: relative;
+  padding-left: 1rem;
+  font-size: 0.82rem;
+  color: var(--muted);
+  line-height: 1.5;
+}
+
+.bullets li::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0.55em;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--lime);
+}
+
+.note {
+  margin-top: 0.4rem;
+  font-size: 0.76rem;
+  font-style: italic;
+  color: var(--muted);
+  opacity: 0.9;
+}
+
+.link {
+  align-self: flex-start;
+  margin-top: 0.5rem;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.03em;
+  color: var(--ink);
+  border-bottom: 1px solid var(--lime);
+  padding-bottom: 2px;
+}
+
+@media (max-width: 560px) {
+  .timeline {
+    padding-left: 1.5rem;
+  }
+
+  .marker {
+    left: -1.5rem;
+  }
+}

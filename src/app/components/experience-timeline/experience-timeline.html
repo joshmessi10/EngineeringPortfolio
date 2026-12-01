@@ -1,0 +1,42 @@
+<section id="experience" class="experience">
+  <div class="container">
+    <header class="section-head">
+      <p class="eyebrow">{{ dict().experience.eyebrow }}</p>
+      <h2>{{ dict().experience.title }}</h2>
+      <p class="section-desc">{{ dict().experience.description }}</p>
+    </header>
+
+    <ol class="timeline">
+      @for (entry of entries(); track entry.id) {
+        <li [class]="'timeline-item kind-' + entry.kind">
+          <span class="marker" aria-hidden="true"></span>
+          <div class="entry-card">
+            <div class="entry-top">
+              <span class="kind">{{ dict().experience.kindLabels[entry.kind] }}</span>
+              <span class="period">{{ entry.period }}</span>
+            </div>
+            <h3>{{ entry.title }}</h3>
+            <p class="org">{{ entry.org }}</p>
+            <p class="desc">{{ entry.description }}</p>
+            @if (entry.bullets.length) {
+              <ul class="bullets">
+                @for (bullet of entry.bullets; track bullet) {
+                  <li>{{ bullet }}</li>
+                }
+              </ul>
+            }
+            @if (entry.note) {
+              <p class="note">{{ entry.note }}</p>
+            }
+            @if (entry.link) {
+              <a class="link" [href]="entry.link.url" target="_blank" rel="noopener noreferrer">
+                {{ entry.link.label }}
+                <span aria-hidden="true">↗</span>
+              </a>
+            }
+          </div>
+        </li>
+      }
+    </ol>
+  </div>
+</section>

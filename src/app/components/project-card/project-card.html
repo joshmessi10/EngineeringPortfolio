@@ -1,0 +1,38 @@
+<article class="card">
+  <div class="card-top">
+    <span [class]="typeClass()">{{ dict().projects.typeLabels[project().type] }}</span>
+    <span [class]="statusClass()">{{ dict().projects.statusLabels[project().status] }}</span>
+  </div>
+
+  <h3 class="card-title">{{ project().name }}</h3>
+  <p class="card-short">{{ content().short }}</p>
+
+  <div class="areas">
+    @for (area of project().areas; track area) {
+      <span class="area">{{ dict().projects.filters[area] }}</span>
+    }
+  </div>
+
+  <ul class="tech">
+    @for (item of previewTech(); track item) {
+      <li>{{ item }}</li>
+    }
+    @if (extraTech() > 0) {
+      <li class="more">+{{ extraTech() }}</li>
+    }
+  </ul>
+
+  <div class="card-foot">
+    <span class="team">
+      @if (project().collaborators.length) {
+        {{ dict().projects.teamLabel }} · {{ project().collaborators.length }}
+      } @else {
+        {{ dict().projects.contributionSolo }}
+      }
+    </span>
+    <button type="button" class="details" (click)="open()">
+      {{ dict().projects.viewDetails }}
+      <span aria-hidden="true">→</span>
+    </button>
+  </div>
+</article>

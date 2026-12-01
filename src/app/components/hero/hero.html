@@ -1,0 +1,60 @@
+<section id="home" class="hero">
+  <div class="container hero-grid">
+    <div class="hero-copy">
+      <p class="eyebrow">{{ dict().hero.eyebrow }}</p>
+
+      <h1 class="hero-title">
+        {{ dict().hero.title }}
+        <span class="accent">{{ dict().hero.titleAccent }}</span>
+      </h1>
+
+      <p class="lead">{{ dict().hero.description }}</p>
+
+      <div class="hero-cta">
+        <a class="btn btn--lime" href="#projects" (click)="go('projects', $event)">
+          {{ dict().hero.ctaProjects }}
+          <span aria-hidden="true">→</span>
+        </a>
+        <a class="btn btn--ghost" href="#contact" (click)="go('contact', $event)">
+          {{ dict().hero.ctaContact }}
+        </a>
+      </div>
+
+      <ul class="hero-meta">
+        <li>{{ dict().hero.meta.location }}</li>
+        <li>{{ dict().hero.meta.degree }}</li>
+        <li>{{ dict().hero.meta.focus }}</li>
+        <li class="status">
+          <span class="dot" aria-hidden="true"></span>
+          {{ dict().hero.meta.status }}
+        </li>
+      </ul>
+
+      <p class="hero-note">{{ dict().hero.note }}</p>
+    </div>
+
+    <aside class="hero-card">
+      <div class="photo" [class.is-empty]="photoBroken()">
+        @if (!photoBroken()) {
+          <img
+            src="images/profile/josh-lopez.webp"
+            [alt]="dict().hero.profileAlt"
+            (error)="photoBroken.set(true)"
+          />
+        }
+        @if (photoBroken()) {
+          <div class="photo-placeholder">
+            <span class="ph-label">{{ dict().hero.imagePlaceholder }}</span>
+            <span class="ph-hint">{{ dict().hero.imageHint }}</span>
+          </div>
+        }
+        <span class="photo-grid" aria-hidden="true"></span>
+      </div>
+
+      <div class="card-foot">
+        <strong>{{ dict().hero.profileCaption }}</strong>
+        <span class="card-role">{{ dict().hero.meta.status }}</span>
+      </div>
+    </aside>
+  </div>
+</section>

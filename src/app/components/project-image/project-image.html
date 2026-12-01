@@ -1,0 +1,25 @@
+<button class="slot" type="button" (click)="open.emit()" [attr.aria-label]="text().caption">
+  <span class="frame" [style.aspect-ratio]="ratio()">
+    @if (!broken()) {
+      <img
+        [src]="src()"
+        [alt]="text().alt"
+        (load)="loaded.set(true)"
+        (error)="broken.set(true)"
+        [class.show]="loaded()"
+        loading="lazy"
+      />
+    }
+
+    @if (broken() || !loaded()) {
+      <span class="placeholder">
+        <span class="ph-tag">{{ dict().projects.addScreenshot }}</span>
+        <span class="ph-caption">{{ text().caption }}</span>
+        <code class="ph-path">{{ expected() }}</code>
+      </span>
+    }
+
+    <span class="zoom" aria-hidden="true">⤢</span>
+  </span>
+  <span class="caption">{{ text().caption }}</span>
+</button>

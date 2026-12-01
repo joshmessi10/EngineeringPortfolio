@@ -1,0 +1,232 @@
+:host {
+  display: block;
+}
+
+.hero {
+  position: relative;
+  padding: calc(var(--nav-h) + 4.5rem) 0 4.5rem;
+  overflow: hidden;
+}
+
+.hero::before {
+  content: '';
+  position: absolute;
+  top: -140px;
+  right: -80px;
+  width: 420px;
+  height: 420px;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    color-mix(in srgb, var(--lime) 55%, transparent),
+    transparent 68%
+  );
+  filter: blur(10px);
+  z-index: 0;
+}
+
+.hero-grid {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+  gap: 3rem;
+  align-items: center;
+}
+
+.hero-title {
+  margin: 0.9rem 0 1.25rem;
+  font-size: clamp(2.1rem, 4.6vw, 3.55rem);
+  line-height: 1.03;
+  letter-spacing: -0.035em;
+}
+
+.hero-title .accent {
+  display: block;
+  color: var(--muted);
+}
+
+.lead {
+  max-width: 56ch;
+  font-size: 1.06rem;
+  color: var(--muted);
+}
+
+.hero-cta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.7rem;
+  margin: 1.8rem 0 1.6rem;
+}
+
+.hero-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin: 0 0 1.5rem;
+  padding: 0;
+  list-style: none;
+}
+
+.hero-meta li {
+  padding: 0.4rem 0.75rem;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: var(--surface);
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.03em;
+  color: var(--muted);
+}
+
+.hero-meta .status {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  color: var(--ink);
+  background: color-mix(in srgb, var(--lime) 32%, var(--surface));
+  border-color: color-mix(in srgb, var(--lime) 60%, var(--border));
+}
+
+.hero-meta .dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #3f9a3f;
+  box-shadow: 0 0 0 3px color-mix(in srgb, #3f9a3f 22%, transparent);
+}
+
+.hero-note {
+  max-width: 54ch;
+  font-size: 0.92rem;
+  color: var(--muted);
+  border-left: 2px solid var(--lime);
+  padding-left: 0.9rem;
+}
+
+.hero-card {
+  position: relative;
+  border: 1px solid var(--border);
+  border-radius: 22px;
+  background: var(--surface);
+  padding: 0.85rem;
+  box-shadow: 0 30px 60px -42px rgba(17, 23, 19, 0.55);
+}
+
+.photo {
+  position: relative;
+  border-radius: 16px;
+  overflow: hidden;
+  aspect-ratio: 4 / 5;
+  background: var(--alt);
+}
+
+.photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.photo.is-empty {
+  display: grid;
+  place-items: center;
+  background:
+    linear-gradient(var(--surface), var(--surface)) padding-box,
+    repeating-linear-gradient(45deg, var(--alt) 0 10px, var(--surface) 10px 20px) border-box;
+}
+
+.photo-placeholder {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 1.5rem;
+  text-align: center;
+}
+
+.ph-label {
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  letter-spacing: 0.18em;
+  color: var(--muted);
+}
+
+.ph-hint {
+  max-width: 22ch;
+  font-size: 0.72rem;
+  color: var(--muted);
+  opacity: 0.85;
+}
+
+.photo-grid {
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(
+      to right,
+      color-mix(in srgb, var(--border) 55%, transparent) 1px,
+      transparent 1px
+    ),
+    linear-gradient(
+      to bottom,
+      color-mix(in srgb, var(--border) 55%, transparent) 1px,
+      transparent 1px
+    );
+  background-size: 34px 34px;
+  opacity: 0.35;
+  pointer-events: none;
+}
+
+.photo:not(.is-empty) .photo-grid {
+  display: none;
+}
+
+.card-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.85rem 0.4rem 0.3rem;
+}
+
+.card-foot strong {
+  font-family: var(--font-display);
+  font-size: 0.98rem;
+}
+
+.card-role {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.04em;
+  color: var(--muted);
+  text-align: right;
+}
+
+@media (max-width: 900px) {
+  .hero-grid {
+    grid-template-columns: 1fr;
+    gap: 2.4rem;
+  }
+
+  .hero-card {
+    max-width: 380px;
+  }
+}
+
+@media (max-width: 480px) {
+  .hero {
+    padding-top: calc(var(--nav-h) + 3rem);
+  }
+
+  .card-foot {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .card-role {
+    text-align: left;
+  }
+}

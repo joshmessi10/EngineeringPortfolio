@@ -1,0 +1,53 @@
+<header class="navbar">
+  <div class="nav-inner container">
+    <a class="brand" href="#home" (click)="go('home', $event)" aria-label="Josh López — Home">
+      <span class="brand-mark">JL</span>
+      <span class="brand-name">Josh López</span>
+    </a>
+
+    <nav class="nav-links" [class.open]="menuOpen()" aria-label="Primary">
+      @for (item of links(); track item.id) {
+        <a
+          [href]="'#' + item.id"
+          (click)="go(item.id, $event)"
+          [class.active]="active() === item.id"
+        >
+          {{ item.label }}
+        </a>
+      }
+    </nav>
+
+    <div class="nav-actions">
+      <div class="lang-toggle" role="group" [attr.aria-label]="dict().nav.language">
+        <button
+          type="button"
+          [class.on]="lang() === 'es'"
+          (click)="setLang('es')"
+          [attr.aria-pressed]="lang() === 'es'"
+        >
+          ES
+        </button>
+        <button
+          type="button"
+          [class.on]="lang() === 'en'"
+          (click)="setLang('en')"
+          [attr.aria-pressed]="lang() === 'en'"
+        >
+          EN
+        </button>
+      </div>
+
+      <button
+        class="menu-btn"
+        type="button"
+        (click)="toggleMenu()"
+        [attr.aria-expanded]="menuOpen()"
+        [attr.aria-label]="dict().nav.menu"
+      >
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+    </div>
+  </div>
+</header>
