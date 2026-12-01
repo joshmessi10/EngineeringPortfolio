@@ -1,11 +1,20 @@
 <!doctype html>
-<html lang="es">
+<html lang="es" data-theme="dark">
   <head>
     <meta charset="utf-8" />
     <title>Josh López — Engineering Portfolio</title>
     <base href="/" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="theme-color" content="#111713" />
+    <meta name="theme-color" content="#0d1310" />
+    <script>
+      (function () {
+        try {
+          if (localStorage.getItem('jl-portfolio-theme') === 'light') {
+            document.documentElement.setAttribute('data-theme', 'light');
+          }
+        } catch (e) {}
+      })();
+    </script>
     <meta
       name="description"
       content="Portafolio de ingeniería de Josh López: software, inteligencia artificial, sistemas en tiempo real, embebidos e IoT. Catálogo interactivo de proyectos."

@@ -38,6 +38,11 @@ The production bundle is written to `dist/engineering-portfolio/browser`.
 - All text lives in typed dictionaries under `src/app/i18n/` (`es.ts`, `en.ts`, `dictionary.types.ts`).
 - The selected language is persisted in `localStorage` (`jl-portfolio-lang`) and applied without reload.
 
+## Theme
+
+- Dark mode is the default; the navbar switch toggles between dark and light.
+- The selected theme is persisted in `localStorage` (`jl-portfolio-theme`) and restored before first paint.
+
 ## Project data and images
 
 - Project metadata: `src/app/data/projects.ts`

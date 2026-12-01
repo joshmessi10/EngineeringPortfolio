@@ -91,14 +91,14 @@
 
 .type-academic {
   background: color-mix(in srgb, var(--lime) 34%, var(--surface));
-  color: color-mix(in srgb, #4f6b1f 82%, var(--ink));
+  color: color-mix(in srgb, var(--accent-olive) 82%, var(--ink));
   border-color: color-mix(in srgb, var(--lime) 60%, var(--border));
 }
 
 .type-professional {
-  background: color-mix(in srgb, #2f7d5b 14%, var(--surface));
-  color: #2c6b4f;
-  border-color: color-mix(in srgb, #2f7d5b 28%, var(--border));
+  background: color-mix(in srgb, var(--accent-green) 14%, var(--surface));
+  color: var(--accent-green);
+  border-color: color-mix(in srgb, var(--accent-green) 32%, var(--border));
 }
 
 .status-complete {
@@ -107,13 +107,13 @@
 }
 
 .status-prototype {
-  color: #8a6420;
-  border-color: color-mix(in srgb, #caa24a 40%, var(--border));
+  color: var(--accent-amber);
+  border-color: color-mix(in srgb, var(--accent-amber) 40%, var(--border));
 }
 
 .status-partial {
-  color: #92502c;
-  border-color: color-mix(in srgb, #c97a4a 40%, var(--border));
+  color: var(--accent-orange);
+  border-color: color-mix(in srgb, var(--accent-orange) 40%, var(--border));
 }
 
 .dialog-head h2 {

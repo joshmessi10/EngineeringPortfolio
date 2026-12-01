@@ -53,6 +53,7 @@ export interface Dictionary {
     contact: string;
     menu: string;
     language: string;
+    theme: string;
     skip: string;
   };
   hero: {

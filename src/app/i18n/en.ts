@@ -14,6 +14,7 @@ export const EN: Dictionary = {
     contact: 'Contact',
     menu: 'Menu',
     language: 'Language',
+    theme: 'Dark mode',
     skip: 'Skip to content',
   },
   hero: {
@@ -38,7 +39,7 @@ export const EN: Dictionary = {
   },
   focus: {
     eyebrow: 'Engineering areas',
-    title: 'A profile that crosses disciplines.',
+    title: 'Areas of Work',
     description:
       'I work across different layers of engineering. Pick an area to explore the related projects.',
     cta: 'View projects',
@@ -71,7 +72,7 @@ export const EN: Dictionary = {
   },
   projects: {
     eyebrow: 'Interactive catalog',
-    title: 'Projects & Engineering Work.',
+    title: 'Projects',
     description:
       'Explore projects built across different engineering areas, from intelligent applications and developer tools to embedded systems and hardware integration.',
     allProjects: 'All projects',
@@ -798,7 +799,7 @@ export const EN: Dictionary = {
   },
   experience: {
     eyebrow: 'Career',
-    title: 'Experience & Background.',
+    title: 'Experience',
     description:
       'Research, professional development, publications and education. Each stage brought a different perspective on how to build systems.',
     kindLabels: {
@@ -918,7 +919,7 @@ export const EN: Dictionary = {
   },
   skills: {
     eyebrow: 'Capabilities',
-    title: 'Technical Skills.',
+    title: 'Skills',
     description:
       'Technologies, tools and foundations I use to design, build and integrate technology solutions.',
     titles: {

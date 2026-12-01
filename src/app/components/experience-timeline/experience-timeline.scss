@@ -48,7 +48,7 @@
 }
 
 .kind-work .marker {
-  background: #2f7d5b;
+  background: var(--accent-green);
 }
 
 .kind-research .marker {
@@ -56,19 +56,19 @@
 }
 
 .kind-publication .marker {
-  background: #6b4fd8;
+  background: var(--accent-violet);
 }
 
 .kind-leadership .marker {
-  background: #caa24a;
+  background: var(--accent-amber);
 }
 
 .kind-education .marker {
-  background: #3f8a9a;
+  background: var(--accent-teal);
 }
 
 .kind-award .marker {
-  background: #c97a4a;
+  background: var(--accent-orange);
 }
 
 .entry-card {
