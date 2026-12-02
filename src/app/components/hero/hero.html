@@ -38,12 +38,61 @@
       </div>
 
       <ul class="hero-meta">
-        <li>{{ dict().hero.meta.location }}</li>
-        <li>{{ dict().hero.meta.degree }}</li>
-        <li>{{ dict().hero.meta.focus }}</li>
-        <li class="status">
+        <li class="meta-chip meta-location">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path
+              d="M12 21s7-5.4 7-11a7 7 0 1 0-14 0c0 5.6 7 11 7 11Z"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.7"
+            />
+            <circle cx="12" cy="10" r="2.4" fill="currentColor" />
+          </svg>
+          <span>{{ dict().hero.meta.location }}</span>
+        </li>
+        <li class="meta-chip meta-degree">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path
+              d="m3 9 9-5 9 5-9 5-9-5Z"
+              fill="none"
+              stroke="currentColor"
+              stroke-linejoin="round"
+              stroke-width="1.7"
+            />
+            <path
+              d="M6.5 11.2V16c2.8 2.2 8.2 2.2 11 0v-4.8"
+              fill="none"
+              stroke="currentColor"
+              stroke-linecap="round"
+              stroke-width="1.7"
+            />
+          </svg>
+          <span>{{ dict().hero.meta.degree }}</span>
+        </li>
+        <li class="meta-chip meta-focus">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <rect
+              x="6.5"
+              y="6.5"
+              width="11"
+              height="11"
+              rx="2"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.7"
+            />
+            <path
+              d="M9.5 3v3.5M14.5 3v3.5M9.5 17.5V21M14.5 17.5V21M3 9.5h3.5M3 14.5h3.5M17.5 9.5H21M17.5 14.5H21"
+              stroke="currentColor"
+              stroke-linecap="round"
+              stroke-width="1.7"
+            />
+          </svg>
+          <span>{{ dict().hero.meta.focus }}</span>
+        </li>
+        <li class="meta-chip meta-status">
           <span class="dot" aria-hidden="true"></span>
-          {{ dict().hero.meta.status }}
+          <span>{{ dict().hero.meta.status }}</span>
         </li>
       </ul>
     </div>
@@ -57,25 +106,19 @@
       </div>
 
       <aside class="hero-card">
-        <div class="photo" [class.is-empty]="photoBroken()">
-          @if (!photoBroken()) {
-            <img
-              src="images/profile/josh-lopez.webp"
-              [alt]="dict().hero.profileAlt"
-              (error)="photoBroken.set(true)"
-            />
-          }
-          @if (photoBroken()) {
-            <div class="photo-placeholder">
-              <span class="ph-label">{{ dict().hero.imagePlaceholder }}</span>
-              <span class="ph-hint">{{ dict().hero.imageHint }}</span>
-            </div>
-          }
-          <span class="photo-grid" aria-hidden="true"></span>
+        <div class="card-topline">
+          <span class="card-label">{{ dict().hero.profileCaption }}</span>
+          <span class="card-mark" aria-hidden="true">01</span>
+        </div>
+
+        <div class="monogram" aria-hidden="true">
+          <span class="monogram-glow"></span>
+          <span class="monogram-text">JL</span>
+          <span class="monogram-grid"></span>
         </div>
 
         <div class="card-foot">
-          <strong>{{ dict().hero.profileCaption }}</strong>
+          <span>{{ dict().hero.eyebrow }}</span>
         </div>
       </aside>
     </div>

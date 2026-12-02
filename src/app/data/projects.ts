@@ -11,7 +11,7 @@ export const PROJECTS: Project[] = [
     name: 'KAFE Reloaded',
     type: 'academic',
     status: 'complete',
-    areas: ['software', 'ai'],
+    areas: ['software'],
     collaborators: [KAREN, FRANKLIN],
     tech: ['Python', 'ANTLR', 'Java', 'JavaScript', 'FastAPI', 'React'],
     techGroups: [
@@ -57,7 +57,7 @@ export const PROJECTS: Project[] = [
     name: 'Laundrox',
     type: 'professional',
     status: 'complete',
-    areas: ['software', 'embedded'],
+    areas: ['software'],
     collaborators: [],
     tech: ['React', 'FastAPI', 'MongoDB', 'ESP32', 'C++', 'Bold', 'Render'],
     techGroups: [
@@ -95,7 +95,7 @@ export const PROJECTS: Project[] = [
     name: 'ActiveBreak',
     type: 'personal',
     status: 'complete',
-    areas: ['ai', 'software'],
+    areas: ['ai'],
     collaborators: [FRANKLIN],
     tech: ['Electron', 'JavaScript', 'TensorFlow.js', 'MoveNet', 'SQLite3', 'Chart.js'],
     techGroups: [
@@ -150,7 +150,7 @@ export const PROJECTS: Project[] = [
     name: 'SmartWallet',
     type: 'personal',
     status: 'complete',
-    areas: ['embedded', 'software'],
+    areas: ['embedded'],
     collaborators: [],
     tech: ['nRF51822', 'BLE', 'Altium Designer', 'Android Studio', 'Java/Kotlin', 'MongoDB Atlas'],
     techGroups: [
@@ -174,7 +174,7 @@ export const PROJECTS: Project[] = [
     name: 'CoinDetector',
     type: 'personal',
     status: 'complete',
-    areas: ['ai', 'software'],
+    areas: ['ai'],
     collaborators: [],
     tech: ['Kotlin', 'Android SDK', 'OpenCV'],
     techGroups: [
@@ -195,7 +195,7 @@ export const PROJECTS: Project[] = [
     name: 'SafeKitchen',
     type: 'academic',
     status: 'complete',
-    areas: ['embedded', 'software'],
+    areas: ['embedded'],
     collaborators: [],
     tech: ['ESP32', 'Raspberry Pi', 'MQTT', 'Node-RED', 'Ubidots', 'SQLite', 'Vonage'],
     techGroups: [
@@ -288,7 +288,7 @@ export const PROJECTS: Project[] = [
     name: 'MicroMouse',
     type: 'academic',
     status: 'partial',
-    areas: ['ai', 'embedded'],
+    areas: ['ai'],
     collaborators: [],
     tech: ['Arduino', 'C++', 'DFS', 'Bluetooth', 'PWM'],
     techGroups: [
@@ -311,7 +311,7 @@ export const PROJECTS: Project[] = [
     name: 'MiniSumo',
     type: 'academic',
     status: 'complete',
-    areas: ['embedded', 'software'],
+    areas: ['ai'],
     collaborators: [],
     tech: ['C', 'FSM', 'PWM', 'IR sensors'],
     techGroups: [

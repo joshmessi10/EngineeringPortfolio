@@ -79,6 +79,37 @@
   gap: 0.6rem;
 }
 
+.nav-social {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+}
+
+.nav-social a {
+  display: grid;
+  place-items: center;
+  width: 29px;
+  height: 29px;
+  border: 1px solid transparent;
+  border-radius: 9px;
+  color: var(--muted);
+  transition:
+    border-color 0.18s ease,
+    background 0.18s ease,
+    color 0.18s ease;
+}
+
+.nav-social a:hover {
+  border-color: color-mix(in srgb, var(--lime) 45%, var(--border));
+  background: color-mix(in srgb, var(--lime) 16%, transparent);
+  color: var(--ink);
+}
+
+.nav-social svg {
+  width: 15px;
+  height: 15px;
+}
+
 .lang-toggle {
   display: inline-flex;
   align-items: center;
@@ -175,6 +206,19 @@
 @media (max-width: 860px) {
   .brand-name {
     display: none;
+  }
+
+  .nav-actions {
+    gap: 0.35rem;
+  }
+
+  .nav-social {
+    gap: 0;
+  }
+
+  .nav-social a {
+    width: 26px;
+    height: 26px;
   }
 
   .menu-btn {

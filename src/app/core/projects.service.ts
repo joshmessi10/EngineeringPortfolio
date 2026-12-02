@@ -2,6 +2,15 @@ import { computed, Injectable, signal } from '@angular/core';
 import { PROJECTS } from '../data/projects';
 import { AREA_ORDER, FilterId, Project } from '../models/project.model';
 
+const SOFTWARE_PRIORITY = [
+  'rallys-motos',
+  'cb-colombia',
+  'kafe-reloaded',
+  'laundrox',
+  'app-predicciones-mundial',
+] as const;
+const SOFTWARE_RANK = new Map<string, number>(SOFTWARE_PRIORITY.map((id, index) => [id, index]));
+
 @Injectable({ providedIn: 'root' })
 export class ProjectsService {
   readonly projects: Project[] = PROJECTS;
@@ -27,7 +36,15 @@ export class ProjectsService {
 
   readonly filteredProjects = computed<Project[]>(() => {
     const current = this.filterSignal();
-    return PROJECTS.filter((project) => project.areas.includes(current));
+    const filtered = PROJECTS.filter((project) => project.areas.includes(current));
+    if (current !== 'software') {
+      return filtered;
+    }
+    return [...filtered].sort(
+      (a, b) =>
+        (SOFTWARE_RANK.get(a.id) ?? SOFTWARE_PRIORITY.length) -
+        (SOFTWARE_RANK.get(b.id) ?? SOFTWARE_PRIORITY.length),
+    );
   });
 
   readonly resultCount = computed(() => this.filteredProjects().length);

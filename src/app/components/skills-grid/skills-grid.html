@@ -7,13 +7,22 @@
     <p class="hint">{{ dict().skills.hint }}</p>
 
     <div class="skill-grid">
-      @for (group of groups(); track group.id) {
-        <article class="skill-card">
-          <h3>{{ group.title }}</h3>
-          <ul class="skill-items">
+      @for (group of groups(); track group.id; let index = $index) {
+        <article class="skill-card" [class.skill-card--wide]="group.id === 'soft'">
+          <header class="skill-card-head">
+            <div class="skill-heading">
+              <span class="skill-index" aria-hidden="true">0{{ index + 1 }}</span>
+              <h3>{{ group.title }}</h3>
+            </div>
+            <span class="skill-count" aria-hidden="true">{{ group.items.length }}</span>
+          </header>
+
+          <ul class="skill-items" [class.soft-skills]="group.id === 'soft'">
             @for (item of group.items; track item.name) {
               <li>
-                @if (item.projects.length) {
+                @if (group.id === 'soft') {
+                  <span class="soft-item">{{ item.name }}</span>
+                } @else if (item.projects.length) {
                   <button
                     type="button"
                     (click)="goToProject(item.projects[0])"
@@ -23,10 +32,7 @@
                     <span class="count" aria-hidden="true">{{ item.projects.length }}</span>
                   </button>
                 } @else {
-                  <span
-                    class="plain"
-                    [attr.title]="group.id === 'soft' ? null : dict().skills.noProjects"
-                  >
+                  <span class="plain" [attr.title]="dict().skills.noProjects">
                     {{ item.name }}
                   </span>
                 }

@@ -1,6 +1,7 @@
 import { Component, computed, effect, inject, input, OnDestroy, signal } from '@angular/core';
 import { I18nService } from '../../core/i18n.service';
 import { ProjectsService } from '../../core/projects.service';
+import { PROJECT_ROLES } from '../../data/project-roles';
 import { GalleryText } from '../../i18n/dictionary.types';
 import { Project } from '../../models/project.model';
 import { LightboxComponent } from '../lightbox/lightbox';
@@ -21,6 +22,7 @@ export class ProjectDetailComponent implements OnDestroy {
   readonly lightboxIndex = signal<number | null>(null);
 
   readonly content = computed(() => this.dict().projectContent[this.project().id]);
+  readonly roleContent = computed(() => PROJECT_ROLES[this.project().id][this.i18n.lang()]);
   readonly sections = computed(() => this.dict().projects.sections);
   readonly typeClass = computed(() => `badge type-${this.project().type}`);
   readonly statusClass = computed(() => `badge status-${this.project().status}`);

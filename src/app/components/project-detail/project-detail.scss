@@ -27,7 +27,7 @@
 
 .dialog {
   position: relative;
-  width: min(980px, 100%);
+  width: min(1240px, 100%);
   margin: auto;
   border: 1px solid var(--border);
   border-radius: 22px;
@@ -188,6 +188,105 @@
   gap: 1.6rem;
 }
 
+.role-summary {
+  display: grid;
+  grid-template-columns: 1.05fr 0.95fr;
+  gap: 0.8rem;
+}
+
+.role-panel {
+  padding: 1rem;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  background: var(--surface);
+}
+
+.role-panel--accent {
+  border-color: color-mix(in srgb, var(--lime) 38%, var(--border));
+  background:
+    radial-gradient(
+      circle at 100% 0%,
+      color-mix(in srgb, var(--lime) 14%, transparent),
+      transparent 45%
+    ),
+    var(--surface);
+}
+
+.mini-label {
+  display: block;
+  margin-bottom: 0.45rem;
+  font-family: var(--font-mono);
+  font-size: 0.6rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.role-panel p {
+  margin: 0;
+  font-size: 0.88rem;
+  line-height: 1.55;
+}
+
+.role-panel .role-text {
+  font-family: var(--font-display);
+  font-size: 1rem;
+  line-height: 1.45;
+  letter-spacing: -0.01em;
+}
+
+.role-details {
+  display: grid;
+  grid-template-columns: 1.15fr 0.85fr;
+  gap: 1rem;
+  margin-top: 0.9rem;
+}
+
+.role-detail {
+  padding-top: 0.9rem;
+  border-top: 1px solid color-mix(in srgb, var(--border) 65%, transparent);
+}
+
+.detail-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.detail-list li {
+  position: relative;
+  padding-left: 1.15rem;
+  font-size: 0.85rem;
+  color: var(--ink);
+  line-height: 1.5;
+}
+
+.detail-list li::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0.52em;
+  width: 6px;
+  height: 6px;
+  border-radius: 2px;
+  background: var(--lime);
+}
+
+.detail-list--wide {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.55rem 1.2rem;
+}
+
+.applied-skills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+}
+
 .highlights {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -325,8 +424,8 @@
 
 .gallery {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
-  gap: 1rem;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.2rem;
 }
 
 .contribution .team {
@@ -347,7 +446,14 @@
 
 @media (max-width: 720px) {
   .two-col,
-  .feature-list {
+  .feature-list,
+  .role-summary,
+  .role-details,
+  .detail-list--wide {
+    grid-template-columns: 1fr;
+  }
+
+  .gallery {
     grid-template-columns: 1fr;
   }
 

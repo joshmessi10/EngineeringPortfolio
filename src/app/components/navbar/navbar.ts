@@ -2,6 +2,7 @@ import { Component, computed, inject, signal } from '@angular/core';
 import { ActiveSectionService, SectionId } from '../../core/active-section.service';
 import { I18nService } from '../../core/i18n.service';
 import { ThemeService } from '../../core/theme.service';
+import { PROFILE } from '../../data/profile';
 import { Lang } from '../../i18n/dictionary.types';
 
 interface NavLink {
@@ -24,6 +25,7 @@ export class NavbarComponent {
   readonly active = this.activeSection.active;
   readonly theme = this.themeService.theme;
   readonly menuOpen = signal(false);
+  readonly profile = PROFILE;
 
   readonly links = computed<NavLink[]>(() => {
     const nav = this.dict().nav;

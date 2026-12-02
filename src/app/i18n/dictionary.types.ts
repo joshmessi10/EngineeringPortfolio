@@ -69,10 +69,7 @@ export interface Dictionary {
     };
     ctaProjects: string;
     ctaContact: string;
-    profileAlt: string;
     profileCaption: string;
-    imagePlaceholder: string;
-    imageHint: string;
   };
   focus: {
     eyebrow: string;
@@ -104,12 +101,18 @@ export interface Dictionary {
       gallery: string;
       resources: string;
       highlights: string;
+      role: string;
+      objectives: string;
     };
     linkLabels: Record<LinkKind, string>;
     linkShortLabels: Record<LinkKind, string>;
     contributionCollaborative: string;
     contributionSolo: string;
     teamLabel: string;
+    roleLabel: string;
+    responsibilitiesLabel: string;
+    skillsAppliedLabel: string;
+    impactLabel: string;
     addScreenshot: string;
     expectedFile: string;
     noProjects: string;

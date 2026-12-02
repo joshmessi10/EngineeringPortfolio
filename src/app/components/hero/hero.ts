@@ -1,4 +1,4 @@
-import { Component, inject, signal } from '@angular/core';
+import { Component, inject } from '@angular/core';
 import { ActiveSectionService, SectionId } from '../../core/active-section.service';
 import { I18nService } from '../../core/i18n.service';
 
@@ -12,7 +12,6 @@ export class HeroComponent {
   private readonly activeSection = inject(ActiveSectionService);
 
   readonly dict = this.i18n.dict;
-  readonly photoBroken = signal(false);
 
   go(id: SectionId, event: Event): void {
     event.preventDefault();

@@ -47,6 +47,7 @@ The production bundle is written to `dist/engineering-portfolio/browser`.
 ## Project data and images
 
 - Project metadata: `src/app/data/projects.ts`
+- Project roles, impact and objectives: `src/app/data/project-roles.ts`
 - Experience: `src/app/data/experience.ts`
 - Skills: `src/app/data/skills.ts`
 - Text content: `src/app/i18n/es.ts` and `src/app/i18n/en.ts`
@@ -54,7 +55,6 @@ The production bundle is written to `dist/engineering-portfolio/browser`.
 Images are expected under `public/images/`:
 
 ```text
-public/images/profile/josh-lopez.webp
 public/images/projects/<project-slug>/<file>.webp
 ```
 
@@ -64,4 +64,4 @@ Until an image exists, the UI renders a labeled placeholder showing the expected
 
 - Replace the placeholder production URL in `public/robots.txt` and `public/sitemap.xml` once the final domain is known.
 - Confirm the LinkedIn profile URL in `src/app/data/profile.ts`.
-- Photography and screenshots are intentionally omitted; add the `.webp` files at the documented paths to replace placeholders.
+- Screenshots are intentionally omitted; add the `.webp` files at the documented paths to replace placeholders.
