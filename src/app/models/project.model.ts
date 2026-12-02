@@ -1,4 +1,4 @@
-export type AreaId = 'software' | 'ai' | 'web' | 'embedded' | 'cloud' | 'devtools';
+export type AreaId = 'software' | 'ai' | 'embedded' | 'cloud';
 
 export type ProjectType = 'personal' | 'academic' | 'professional';
 
@@ -52,9 +52,8 @@ export interface Project {
   gallery: GallerySlot[];
 }
 
-export const AREA_ORDER: AreaId[] = ['software', 'ai', 'web', 'embedded', 'cloud', 'devtools'];
+export const AREA_ORDER: AreaId[] = ['software', 'ai', 'embedded', 'cloud'];
 
-export const ALL_FILTER = 'all' as const;
-export type FilterId = typeof ALL_FILTER | AreaId;
+export type FilterId = AreaId;
 
 export const PROJECT_IMAGES_BASE = 'images/projects';

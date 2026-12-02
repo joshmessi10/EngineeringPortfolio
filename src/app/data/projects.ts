@@ -11,7 +11,7 @@ export const PROJECTS: Project[] = [
     name: 'KAFE Reloaded',
     type: 'academic',
     status: 'complete',
-    areas: ['software', 'ai', 'devtools'],
+    areas: ['software', 'ai'],
     collaborators: [KAREN, FRANKLIN],
     tech: ['Python', 'ANTLR', 'Java', 'JavaScript', 'FastAPI', 'React'],
     techGroups: [
@@ -57,7 +57,7 @@ export const PROJECTS: Project[] = [
     name: 'Laundrox',
     type: 'professional',
     status: 'complete',
-    areas: ['software', 'web', 'embedded'],
+    areas: ['software', 'embedded'],
     collaborators: [],
     tech: ['React', 'FastAPI', 'MongoDB', 'ESP32', 'C++', 'Bold', 'Render'],
     techGroups: [
@@ -121,7 +121,7 @@ export const PROJECTS: Project[] = [
     name: 'Chess Game Online',
     type: 'personal',
     status: 'complete',
-    areas: ['software', 'web'],
+    areas: ['software'],
     collaborators: [KAREN],
     tech: ['React', 'Vite', 'FastAPI', 'PostgreSQL', 'WebSockets', 'JWT'],
     techGroups: [
@@ -169,31 +169,6 @@ export const PROJECTS: Project[] = [
     ],
   },
   {
-    id: 'fromzero',
-    slug: 'fromzero',
-    name: 'FromZero',
-    type: 'academic',
-    status: 'complete',
-    areas: ['software', 'devtools'],
-    collaborators: [],
-    tech: ['JavaScript', 'HTML5', 'CSS3', 'FSM', 'OOP', 'MVC'],
-    techGroups: [
-      { key: 'frontend', items: ['JavaScript', 'HTML5', 'CSS3'] },
-      { key: 'control', items: ['Finite State Machine', 'OOP', 'MVC'] },
-      { key: 'deploy', items: ['GitHub Pages'] },
-    ],
-    links: [
-      { kind: 'repo', url: 'https://github.com/joshmessi10/FromZero' },
-      { kind: 'demo', url: 'https://joshmessi10.github.io/FromZero/' },
-    ],
-    flow: ['Input WASD', 'FSM', 'Claw model', 'MVC view', 'Delivery zone'],
-    gallery: [
-      { id: 'game', file: 'game.webp', aspect: '16:10' },
-      { id: 'claw', file: 'claw.webp', aspect: '16:10' },
-      { id: 'zones', file: 'zones.webp', aspect: '16:10' },
-    ],
-  },
-  {
     id: 'coindetector',
     slug: 'coindetector',
     name: 'CoinDetector',
@@ -238,35 +213,6 @@ export const PROJECTS: Project[] = [
       { id: 'sqlite', file: 'sqlite.webp', aspect: '16:10' },
       { id: 'sms', file: 'sms-alert.webp', aspect: '9:16' },
       { id: 'prototype', file: 'prototype.webp', aspect: '4:3' },
-    ],
-  },
-  {
-    id: 'dijkstra-web',
-    slug: 'dijkstra-web',
-    name: 'Dijkstra Web',
-    type: 'academic',
-    status: 'complete',
-    areas: ['software', 'devtools'],
-    collaborators: [],
-    tech: ['JavaScript', 'Cytoscape.js', 'HTML5', 'CSS3'],
-    techGroups: [
-      { key: 'frontend', items: ['JavaScript', 'HTML5', 'CSS3', 'Cytoscape.js'] },
-      {
-        key: 'control',
-        items: ['Dijkstra', 'Critical path', 'Adjacency matrix', 'Incidence matrix'],
-      },
-      { key: 'deploy', items: ['GitHub Pages'] },
-    ],
-    links: [
-      { kind: 'repo', url: 'https://github.com/joshmessi10/Dijkstra-Web' },
-      { kind: 'demo', url: 'https://joshmessi10.github.io/Dijkstra-Web/' },
-    ],
-    flow: ['Graph editor', 'Cytoscape.js', 'Algorithms', 'Matrices', 'Export'],
-    gallery: [
-      { id: 'editor', file: 'editor.webp', aspect: '16:10' },
-      { id: 'dijkstra', file: 'dijkstra.webp', aspect: '16:10' },
-      { id: 'matrices', file: 'matrices.webp', aspect: '16:10' },
-      { id: 'critical', file: 'critical-path.webp', aspect: '16:10' },
     ],
   },
   {
@@ -413,7 +359,7 @@ export const PROJECTS: Project[] = [
     name: "Rally's Motos",
     type: 'professional',
     status: 'complete',
-    areas: ['software', 'web'],
+    areas: ['software'],
     collaborators: [FRANKLIN],
     tech: ['React 19', 'TypeScript', 'React Router 8', 'Tailwind 4', 'Django', 'DRF', 'PostgreSQL'],
     techGroups: [
@@ -448,7 +394,7 @@ export const PROJECTS: Project[] = [
     name: 'CB Colombia SAS',
     type: 'professional',
     status: 'complete',
-    areas: ['software', 'web'],
+    areas: ['software'],
     collaborators: [KAREN],
     tech: ['React 19', 'TypeScript', 'Vite 8', 'React Router 7', 'Tailwind 4', 'SSR'],
     techGroups: [
@@ -472,7 +418,7 @@ export const PROJECTS: Project[] = [
     name: 'Salsas Wings',
     type: 'professional',
     status: 'prototype',
-    areas: ['software', 'web'],
+    areas: ['software'],
     collaborators: [KAREN],
     tech: ['React 19', 'FastAPI', 'SQLModel', 'PostgreSQL', 'WhatsApp API', 'Docker'],
     techGroups: [
@@ -503,7 +449,7 @@ export const PROJECTS: Project[] = [
     name: 'AppPrediccionesMundial',
     type: 'personal',
     status: 'complete',
-    areas: ['software', 'web'],
+    areas: ['software'],
     collaborators: [KAREN],
     tech: ['React 18', 'FastAPI', 'SQLModel', 'JWT', 'SQLite', 'PostgreSQL'],
     techGroups: [

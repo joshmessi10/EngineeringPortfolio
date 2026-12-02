@@ -18,11 +18,11 @@ export const ES: Dictionary = {
     skip: 'Saltar al contenido',
   },
   hero: {
-    eyebrow: 'Ingeniería Electrónica · Software · IA',
+    eyebrow: 'Ingeniero de Software · IA · Sistemas Embebidos',
     title: 'Construyo tecnología que conecta software,',
     titleAccent: 'inteligencia y el mundo real.',
     description:
-      'Soy Josh López, Ingeniero Electrónico y desarrollador de software. Diseño y construyo soluciones que abarcan desde aplicaciones y arquitecturas de software hasta inteligencia artificial, sistemas conectados y herramientas de ingeniería.',
+      'Soy Josh López, Ingeniero de Software con formación en Ingeniería Electrónica. Diseño y construyo soluciones que abarcan desde aplicaciones y arquitecturas de software hasta inteligencia artificial, sistemas conectados y herramientas de ingeniería.',
     meta: {
       location: 'Bogotá, Colombia',
       degree: 'Ingeniería Electrónica — Cum Laude',
@@ -35,7 +35,6 @@ export const ES: Dictionary = {
     profileCaption: 'Josh Sebastián López Murcia',
     imagePlaceholder: 'ADD PHOTO',
     imageHint: 'Coloca tu foto en public/images/profile/josh-lopez.webp',
-    note: 'Mi formación me permite abordar problemas desde distintas perspectivas: software, algoritmos, datos y hardware. Disfruto los proyectos que integran disciplinas para convertir ideas en sistemas funcionales.',
   },
   focus: {
     eyebrow: 'Áreas de ingeniería',
@@ -52,10 +51,6 @@ export const ES: Dictionary = {
         title: 'AI & Machine Learning',
         description: 'Visión por computador, modelos, deep learning y agentes.',
       },
-      web: {
-        title: 'Web Applications & Real-Time',
-        description: 'Interfaces, APIs y sistemas que sincronizan estado en tiempo real.',
-      },
       embedded: {
         title: 'Embedded Systems & IoT',
         description: 'Firmware, sensores, control y hardware conectado.',
@@ -64,10 +59,6 @@ export const ES: Dictionary = {
         title: 'Cloud & Data Engineering',
         description: 'Pipelines, despliegue e infraestructura de datos.',
       },
-      devtools: {
-        title: 'Developer Tools & Languages',
-        description: 'Compiladores, DSLs, asistentes y herramientas de programación.',
-      },
     },
   },
   projects: {
@@ -75,15 +66,11 @@ export const ES: Dictionary = {
     title: 'Proyectos',
     description:
       'Explora proyectos construidos en diferentes áreas de la ingeniería, desde aplicaciones inteligentes y herramientas de software hasta sistemas embebidos e integración de hardware.',
-    allProjects: 'Todos los proyectos',
     filters: {
-      all: 'Todos los proyectos',
       software: 'Software Engineering',
       ai: 'AI & Machine Learning',
-      web: 'Web & Tiempo Real',
       embedded: 'Embebidos & IoT',
       cloud: 'Cloud & Data',
-      devtools: 'Developer Tools',
     },
     showingPrefix: 'Mostrando',
     projectSingular: 'proyecto',
@@ -118,6 +105,13 @@ export const ES: Dictionary = {
       docs: 'Documentación',
       marketplace: 'Extensión VS Code',
       paper: 'Publicación',
+    },
+    linkShortLabels: {
+      repo: 'Repo',
+      demo: 'Demo',
+      docs: 'Docs',
+      marketplace: 'Extensión',
+      paper: 'Paper',
     },
     contributionCollaborative: 'Proyecto colaborativo con',
     contributionSolo: 'Trabajo individual',
@@ -367,36 +361,6 @@ export const ES: Dictionary = {
         tests: { alt: 'Pruebas de firmware', caption: 'Validación de firmware y sensores.' },
       },
     },
-    fromzero: {
-      short: 'Simulador web de una máquina de garra modelada como máquina de estados finitos.',
-      overview:
-        'FromZero simula una máquina de garra con cinco zonas, sistema de intentos, controles WASD y captura de juguetes. Toda la lógica se modela como una FSM y se organiza con MVC.',
-      challenge:
-        'Modelar el comportamiento de una máquina de garra como una FSM clara, separando modelo, vista y controlador.',
-      solution:
-        'JavaScript con programación orientada a objetos y MVC; la FSM controla zonas, intentos, animación de la garra, captura y recarga automática.',
-      features: [
-        'Máquina de estados finitos.',
-        'Cinco zonas: cuatro jugables y una de entrega.',
-        'Sistema de intentos y recarga automática.',
-        'Control mediante WASD.',
-        'Animación de garra y captura de juguetes.',
-        'Separación modelo–vista–controlador.',
-      ],
-      architecture:
-        'Input WASD → FSM → modelo de la máquina → vista (animación) → zona de entrega. MVC separa la lógica de la representación.',
-      contribution: 'Trabajo individual.',
-      highlights: [
-        { value: '5', label: 'zonas' },
-        { value: 'FSM', label: 'lógica' },
-        { value: 'MVC', label: 'arquitectura' },
-      ],
-      gallery: {
-        game: { alt: 'Juego FromZero', caption: 'Vista general de la máquina de garra.' },
-        claw: { alt: 'Animación de la garra', caption: 'Movimiento y captura de juguetes.' },
-        zones: { alt: 'Zonas de juego', caption: 'Cuatro zonas jugables y zona de entrega.' },
-      },
-    },
     coindetector: {
       short:
         'App Android que detecta y cuenta monedas colombianas de 50, 100 y 200 pesos en tiempo real.',
@@ -464,40 +428,6 @@ export const ES: Dictionary = {
         sqlite: { alt: 'Base de datos SQLite', caption: 'Registro local de lecturas y eventos.' },
         sms: { alt: 'Alerta SMS', caption: 'Notificación SMS enviada ante un riesgo.' },
         prototype: { alt: 'Prototipo físico', caption: 'Montaje del prototipo con sensores.' },
-      },
-    },
-    'dijkstra-web': {
-      short: 'Aplicación web interactiva para construir grafos y visualizar algoritmos de caminos.',
-      overview:
-        'Dijkstra Web permite crear y editar grafos, ejecutar Dijkstra y camino crítico, consultar matrices y exportar el resultado en JSON o PNG.',
-      challenge:
-        'Ofrecer una herramienta visual e interactiva para enseñar y explorar algoritmos de grafos.',
-      solution:
-        'JavaScript con Cytoscape.js para el grafo, edición de nodos y aristas, generación aleatoria y exportaciones.',
-      features: [
-        'Creación y edición de nodos y aristas.',
-        'Visualización de Dijkstra.',
-        'Análisis de camino crítico.',
-        'Matrices de adyacencia e incidencia.',
-        'Generación aleatoria de grafos.',
-        'Importación/exportación JSON y exportación PNG.',
-      ],
-      architecture:
-        'Editor interactivo → Cytoscape.js → algoritmos de grafos → matrices y resultados; exportación JSON/PNG.',
-      contribution: 'Trabajo individual.',
-      highlights: [
-        { value: '2', label: 'algoritmos' },
-        { value: '2', label: 'matrices' },
-        { value: 'PNG/JSON', label: 'exportación' },
-      ],
-      gallery: {
-        editor: { alt: 'Editor de grafos', caption: 'Edición interactiva de nodos y aristas.' },
-        dijkstra: {
-          alt: 'Camino de Dijkstra',
-          caption: 'Resultado del algoritmo de Dijkstra sobre el grafo.',
-        },
-        matrices: { alt: 'Matrices', caption: 'Matrices de adyacencia e incidencia.' },
-        critical: { alt: 'Camino crítico', caption: 'Análisis de camino crítico.' },
       },
     },
     'line-following-robot': {
@@ -834,7 +764,7 @@ export const ES: Dictionary = {
     eyebrow: 'Trayectoria',
     title: 'Experiencia',
     description:
-      'Investigación, desarrollo profesional, publicaciones y formación. Cada etapa aportó una perspectiva distinta sobre cómo construir sistemas.',
+      'Roles profesionales en desarrollo de software, hardware e integración de sistemas.',
     kindLabels: {
       work: 'Experiencia',
       research: 'Investigación',
@@ -883,19 +813,6 @@ export const ES: Dictionary = {
         ],
         note: 'Proyecto colaborativo con Karen Castañeda.',
       },
-      kafe: {
-        period: 'Febrero 2026 — Noviembre 2026',
-        title: 'Investigación y Desarrollo',
-        org: 'KAFE Reloaded · Universidad Sergio Arboleda',
-        description:
-          'Ecosistema de lenguaje, Machine Learning, Deep Learning y herramientas de desarrollo construido con ANTLR y Python.',
-        bullets: [
-          'Diseño de DSL, gramática y compilador.',
-          'Bibliotecas de ML y Deep Learning.',
-          'Herramientas de programación y agentes.',
-        ],
-        note: 'Proyecto colaborativo con Karen Castañeda y Franklin González.',
-      },
       'salsas-wings': {
         period: 'Enero 2026 — Mayo 2026',
         title: 'Full-Stack Developer',
@@ -909,68 +826,30 @@ export const ES: Dictionary = {
         ],
         note: 'Proyecto colaborativo con Karen Castañeda.',
       },
-      'ieee-colcom': {
-        period: '2023',
-        title: 'Coautor — Publicación IEEE',
-        org: 'IEEE COLCOM 2023',
-        description: 'An IoT System for Telemedicine Utilizing Electrocardiogram Technology.',
-        bullets: [
-          'Autores: Josh López, Julián Lozada, Marco Terán, Ana Cediel y Maria Camila Tole.',
-          'Publicación sobre un sistema IoT para telemedicina con ECG.',
-        ],
-      },
-      leadership: {
-        period: '—',
-        title: 'Representante estudiantil',
-        org: 'Consejo Directivo · Universidad Sergio Arboleda',
-        description: 'Representación estudiantil ante el Consejo Directivo de la universidad.',
-        bullets: [],
-      },
-      'education-electronics': {
-        period: 'Cum Laude',
-        title: 'Ingeniería Electrónica',
-        org: 'Universidad Sergio Arboleda',
-        description: 'Titulación con distinción Cum Laude.',
-        bullets: [],
-      },
-      'education-cs-ai': {
-        period: 'En formación',
-        title: 'Ciencias de la Computación e Inteligencia Artificial',
-        org: 'Universidad Sergio Arboleda',
-        description: 'Formación en ciencias de la computación e inteligencia artificial.',
-        bullets: [],
-      },
-      award: {
-        period: '2023 — 2024',
-        title: 'Mejor estudiante de Ingeniería Electrónica',
-        org: 'Universidad Sergio Arboleda',
-        description:
-          'Reconocimiento durante los últimos cuatro semestres de 2023–2024, con promedio superior a 4.6.',
-        bullets: [],
-      },
     },
   },
   skills: {
     eyebrow: 'Capacidades',
     title: 'Habilidades',
     description:
-      'Tecnologías, herramientas y fundamentos que utilizo para diseñar, desarrollar e integrar soluciones tecnológicas.',
+      'Lenguajes, frameworks y habilidades blandas que aplico en el desarrollo de software.',
     titles: {
-      languages: 'Programming Languages',
-      frontend: 'Frontend Development',
-      backend: 'Backend Development',
-      ai: 'AI & Machine Learning',
-      compilers: 'Languages & Compilers',
-      cloud: 'Cloud & Data',
-      databases: 'Databases',
-      embedded: 'Embedded Systems & IoT',
-      tools: 'Engineering Tools',
-      'software-engineering': 'Software Engineering',
+      languages: 'Lenguajes',
+      frameworks: 'Frameworks',
+      soft: 'Habilidades blandas',
+    },
+    softSkills: {
+      Communication: 'Comunicación',
+      Teamwork: 'Trabajo en equipo',
+      'Problem solving': 'Resolución de problemas',
+      Ownership: 'Responsabilidad',
+      Adaptability: 'Adaptabilidad',
+      'Technical documentation': 'Documentación técnica',
     },
     relatedTo: 'Proyectos relacionados',
     usedIn: 'Usado en',
     noProjects: 'Fundamento transversal',
-    hint: 'Cada tecnología enlaza con los proyectos donde se usó.',
+    hint: 'Tecnologías principales y habilidades blandas.',
   },
   contact: {
     eyebrow: 'Contacto',
@@ -986,7 +865,6 @@ export const ES: Dictionary = {
     responseNote: 'Respondo normalmente en 24–48 horas.',
   },
   footer: {
-    tagline: 'Construyo tecnología que conecta software, inteligencia y el mundo real.',
     sections: 'Secciones',
     connect: 'Conectar',
     rights: 'Todos los derechos reservados.',

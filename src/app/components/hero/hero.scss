@@ -25,6 +25,66 @@
   z-index: 0;
 }
 
+.hero::after {
+  content: '';
+  position: absolute;
+  bottom: -120px;
+  left: -120px;
+  width: 380px;
+  height: 380px;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    color-mix(in srgb, var(--blue) 26%, transparent),
+    transparent 70%
+  );
+  filter: blur(40px);
+  z-index: 0;
+}
+
+.hero-landscape {
+  position: absolute;
+  inset: auto 0 0;
+  z-index: 0;
+  height: min(74%, 560px);
+  pointer-events: none;
+  opacity: 0.7;
+  -webkit-mask-image: linear-gradient(to bottom, transparent 0%, #000 38%, #000 100%);
+  mask-image: linear-gradient(to bottom, transparent 0%, #000 38%, #000 100%);
+}
+
+.hero-landscape svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  transform-origin: bottom center;
+  animation: landscape-drift 32s ease-in-out infinite alternate;
+}
+
+.ridge-far {
+  fill: var(--accent-green);
+  opacity: 0.16;
+}
+
+.ridge-mid {
+  fill: var(--blue);
+  opacity: 0.14;
+}
+
+.ridge-near {
+  fill: var(--lime);
+  opacity: 0.12;
+}
+
+@keyframes landscape-drift {
+  from {
+    transform: translate3d(0, 0, 0) scale(1.02);
+  }
+  to {
+    transform: translate3d(-18px, 0, 0) scale(1.06);
+  }
+}
+
 .hero-grid {
   position: relative;
   z-index: 1;
@@ -96,21 +156,132 @@
   box-shadow: 0 0 0 3px color-mix(in srgb, var(--ok) 22%, transparent);
 }
 
-.hero-note {
-  max-width: 54ch;
-  font-size: 0.92rem;
-  color: var(--muted);
-  border-left: 2px solid var(--lime);
-  padding-left: 0.9rem;
+.hero-visual {
+  position: relative;
+  justify-self: end;
+  width: 100%;
+  max-width: 420px;
+  perspective: 1200px;
+  transform-style: preserve-3d;
+}
+
+.orbit-system {
+  position: absolute;
+  inset: -16% -14%;
+  z-index: 0;
+  display: grid;
+  place-items: center;
+  transform-style: preserve-3d;
+  pointer-events: none;
+}
+
+.orbit {
+  position: absolute;
+  inset: 0;
+  margin: auto;
+  border-radius: 50%;
+  transform-style: preserve-3d;
+}
+
+.orbit-a {
+  width: 100%;
+  aspect-ratio: 1;
+  border: 1px solid color-mix(in srgb, var(--lime) 48%, transparent);
+  box-shadow: 0 0 50px -22px color-mix(in srgb, var(--lime) 65%, transparent);
+  animation: orbit-a 28s linear infinite;
+}
+
+.orbit-b {
+  width: 74%;
+  aspect-ratio: 1;
+  border: 1px dashed color-mix(in srgb, var(--blue) 55%, transparent);
+  animation: orbit-b 20s linear infinite reverse;
+}
+
+.orbit-c {
+  width: 52%;
+  aspect-ratio: 1;
+  border: 1px solid color-mix(in srgb, var(--border-strong) 80%, transparent);
+  animation: orbit-c 36s linear infinite;
+}
+
+.orbit-core {
+  position: absolute;
+  inset: 0;
+  margin: auto;
+  width: 24%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle at 34% 30%,
+    color-mix(in srgb, var(--lime) 75%, transparent),
+    color-mix(in srgb, var(--blue) 55%, transparent) 46%,
+    transparent 72%
+  );
+  filter: blur(12px);
+  opacity: 0.45;
+  animation: core-pulse 7s ease-in-out infinite;
+}
+
+@keyframes orbit-a {
+  from {
+    transform: rotateX(70deg) rotateZ(0deg);
+  }
+  to {
+    transform: rotateX(70deg) rotateZ(360deg);
+  }
+}
+
+@keyframes orbit-b {
+  from {
+    transform: rotateX(58deg) rotateY(22deg) rotateZ(0deg);
+  }
+  to {
+    transform: rotateX(58deg) rotateY(22deg) rotateZ(360deg);
+  }
+}
+
+@keyframes orbit-c {
+  from {
+    transform: rotateX(76deg) rotateY(-16deg) rotateZ(0deg);
+  }
+  to {
+    transform: rotateX(76deg) rotateY(-16deg) rotateZ(-360deg);
+  }
+}
+
+@keyframes core-pulse {
+  0%,
+  100% {
+    opacity: 0.32;
+    transform: scale(0.92);
+  }
+  50% {
+    opacity: 0.55;
+    transform: scale(1.08);
+  }
 }
 
 .hero-card {
   position: relative;
+  z-index: 1;
   border: 1px solid var(--border);
   border-radius: 22px;
   background: var(--surface);
   padding: 0.85rem;
   box-shadow: 0 30px 60px -42px rgba(17, 23, 19, 0.55);
+  transform-style: preserve-3d;
+  animation: card-float 10s ease-in-out infinite;
+}
+
+@keyframes card-float {
+  0%,
+  100% {
+    transform: translateY(0) rotateX(0deg) rotateY(0deg);
+  }
+  50% {
+    transform: translateY(-10px) rotateX(1.5deg) rotateY(-2deg);
+  }
 }
 
 .photo {
@@ -187,7 +358,6 @@
 .card-foot {
   display: flex;
   align-items: center;
-  justify-content: space-between;
   gap: 0.75rem;
   padding: 0.85rem 0.4rem 0.3rem;
 }
@@ -197,18 +367,14 @@
   font-size: 0.98rem;
 }
 
-.card-role {
-  font-family: var(--font-mono);
-  font-size: 0.68rem;
-  letter-spacing: 0.04em;
-  color: var(--muted);
-  text-align: right;
-}
-
 @media (max-width: 900px) {
   .hero-grid {
     grid-template-columns: 1fr;
     gap: 2.4rem;
+  }
+
+  .hero-visual {
+    justify-self: center;
   }
 
   .hero-card {
@@ -220,13 +386,13 @@
   .hero {
     padding-top: calc(var(--nav-h) + 3rem);
   }
+}
 
-  .card-foot {
-    flex-direction: column;
-    align-items: flex-start;
-  }
-
-  .card-role {
-    text-align: left;
+@media (prefers-reduced-motion: reduce) {
+  .hero-card,
+  .orbit,
+  .orbit-core,
+  .hero-landscape svg {
+    animation: none;
   }
 }

@@ -86,22 +86,6 @@
   line-height: 1.5;
 }
 
-.areas {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.35rem;
-}
-
-.area {
-  padding: 0.2rem 0.5rem;
-  border-radius: 6px;
-  background: color-mix(in srgb, var(--ink) 5%, transparent);
-  font-family: var(--font-mono);
-  font-size: 0.62rem;
-  letter-spacing: 0.03em;
-  color: var(--muted);
-}
-
 .tech {
   display: flex;
   flex-wrap: wrap;
@@ -129,6 +113,7 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
+  flex-wrap: wrap;
   gap: 0.5rem;
   margin-top: auto;
   padding-top: 0.75rem;
@@ -142,19 +127,56 @@
   color: var(--muted);
 }
 
+.card-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 0.35rem;
+  margin-left: auto;
+}
+
+.card-link,
 .details {
   display: inline-flex;
   align-items: center;
   gap: 0.3rem;
   padding: 0.4rem 0.65rem;
   border-radius: 999px;
-  background: var(--ink);
-  color: var(--bg);
-  font-size: 0.74rem;
+  font-size: 0.72rem;
   font-weight: 500;
+  white-space: nowrap;
   transition:
     background 0.2s ease,
-    color 0.2s ease;
+    border-color 0.2s ease,
+    color 0.2s ease,
+    transform 0.2s ease;
+}
+
+.card-link {
+  border: 1px solid var(--border);
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.02em;
+}
+
+.card-link:hover {
+  border-color: color-mix(in srgb, var(--lime) 70%, var(--border));
+  background: color-mix(in srgb, var(--lime) 22%, var(--bg));
+}
+
+.card-link span {
+  transition: transform 0.2s ease;
+}
+
+.card-link:hover span {
+  transform: translate(1px, -1px);
+}
+
+.details {
+  background: var(--ink);
+  color: var(--bg);
 }
 
 .details span {

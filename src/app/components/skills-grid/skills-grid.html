@@ -1,7 +1,6 @@
 <section id="skills" class="skills">
   <div class="container">
     <header class="section-head">
-      <p class="eyebrow">{{ dict().skills.eyebrow }}</p>
       <h2>{{ dict().skills.title }}</h2>
     </header>
 
@@ -24,7 +23,12 @@
                     <span class="count" aria-hidden="true">{{ item.projects.length }}</span>
                   </button>
                 } @else {
-                  <span class="plain" [attr.title]="dict().skills.noProjects">{{ item.name }}</span>
+                  <span
+                    class="plain"
+                    [attr.title]="group.id === 'soft' ? null : dict().skills.noProjects"
+                  >
+                    {{ item.name }}
+                  </span>
                 }
               </li>
             }

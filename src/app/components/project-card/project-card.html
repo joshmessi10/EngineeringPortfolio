@@ -7,14 +7,8 @@
   <h3 class="card-title">{{ project().name }}</h3>
   <p class="card-short">{{ content().short }}</p>
 
-  <div class="areas">
-    @for (area of project().areas; track area) {
-      <span class="area">{{ dict().projects.filters[area] }}</span>
-    }
-  </div>
-
   <ul class="tech">
-    @for (item of previewTech(); track item) {
+    @for (item of featuredTech(); track item) {
       <li>{{ item }}</li>
     }
     @if (extraTech() > 0) {
@@ -30,9 +24,24 @@
         {{ dict().projects.contributionSolo }}
       }
     </span>
-    <button type="button" class="details" (click)="open()">
-      {{ dict().projects.viewDetails }}
-      <span aria-hidden="true">→</span>
-    </button>
+    <div class="card-actions">
+      @for (link of project().links; track link.url) {
+        <a
+          class="card-link"
+          [href]="link.url"
+          target="_blank"
+          rel="noopener noreferrer"
+          [attr.title]="dict().projects.linkLabels[link.kind]"
+          [attr.aria-label]="dict().projects.linkLabels[link.kind] + ' — ' + project().name"
+        >
+          {{ dict().projects.linkShortLabels[link.kind] }}
+          <span aria-hidden="true">↗</span>
+        </a>
+      }
+      <button type="button" class="details" (click)="open()">
+        {{ dict().projects.viewDetails }}
+        <span aria-hidden="true">→</span>
+      </button>
+    </div>
   </div>
 </article>

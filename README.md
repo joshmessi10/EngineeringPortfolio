@@ -1,6 +1,6 @@
 # Josh López — Engineering Portfolio
 
-Single-page engineering portfolio built with Angular. It presents an interactive, filterable catalog of 19 software, AI, embedded and IoT projects, a career timeline, skills and contact information, in Spanish and English.
+Single-page engineering portfolio built with Angular. It presents an interactive, filterable catalog of 17 software, AI, embedded and IoT projects, a career timeline, skills and contact information, in Spanish and English.
 
 ## Stack
 
@@ -27,6 +27,7 @@ The production bundle is written to `dist/engineering-portfolio/browser`.
 
 ## Deploy on Render (static site)
 
+- Set `NODE_VERSION=22.22.3` (or newer supported by Angular CLI; `22.12.0` is too old for this build).
 - Build command: `npm ci && npm run build`
 - Publish directory: `dist/engineering-portfolio/browser`
 - Rewrite rule: `/*` → `/index.html`

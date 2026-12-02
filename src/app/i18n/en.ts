@@ -18,11 +18,11 @@ export const EN: Dictionary = {
     skip: 'Skip to content',
   },
   hero: {
-    eyebrow: 'Electronic Engineering · Software · AI',
+    eyebrow: 'Software Engineer · AI · Embedded Systems',
     title: 'I build technology that connects software,',
     titleAccent: 'intelligence and the real world.',
     description:
-      'I am Josh López, an Electronic Engineer and software developer. I design and build solutions spanning applications and software architecture, artificial intelligence, connected systems and engineering tools.',
+      'I am Josh López, a Software Engineer with a background in Electronic Engineering. I design and build solutions spanning applications and software architecture, artificial intelligence, connected systems and engineering tools.',
     meta: {
       location: 'Bogotá, Colombia',
       degree: 'Electronic Engineering — Cum Laude',
@@ -35,7 +35,6 @@ export const EN: Dictionary = {
     profileCaption: 'Josh Sebastián López Murcia',
     imagePlaceholder: 'ADD PHOTO',
     imageHint: 'Drop your photo at public/images/profile/josh-lopez.webp',
-    note: 'My background lets me approach problems from different perspectives: software, algorithms, data and hardware. I enjoy projects that integrate disciplines to turn ideas into working systems.',
   },
   focus: {
     eyebrow: 'Engineering areas',
@@ -52,10 +51,6 @@ export const EN: Dictionary = {
         title: 'AI & Machine Learning',
         description: 'Computer vision, models, deep learning and agents.',
       },
-      web: {
-        title: 'Web Applications & Real-Time',
-        description: 'Interfaces, APIs and systems that sync state in real time.',
-      },
       embedded: {
         title: 'Embedded Systems & IoT',
         description: 'Firmware, sensors, control and connected hardware.',
@@ -64,26 +59,18 @@ export const EN: Dictionary = {
         title: 'Cloud & Data Engineering',
         description: 'Pipelines, deployment and data infrastructure.',
       },
-      devtools: {
-        title: 'Developer Tools & Languages',
-        description: 'Compilers, DSLs, assistants and programming tools.',
-      },
     },
   },
   projects: {
     eyebrow: 'Interactive catalog',
     title: 'Projects',
     description:
-      'Explore projects built across different engineering areas, from intelligent applications and developer tools to embedded systems and hardware integration.',
-    allProjects: 'All projects',
+      'Explore projects built across different engineering areas, from intelligent applications and software systems to embedded systems and hardware integration.',
     filters: {
-      all: 'All projects',
       software: 'Software Engineering',
       ai: 'AI & Machine Learning',
-      web: 'Web & Real-Time',
       embedded: 'Embedded & IoT',
       cloud: 'Cloud & Data',
-      devtools: 'Developer Tools',
     },
     showingPrefix: 'Showing',
     projectSingular: 'project',
@@ -118,6 +105,13 @@ export const EN: Dictionary = {
       docs: 'Documentation',
       marketplace: 'VS Code Extension',
       paper: 'Publication',
+    },
+    linkShortLabels: {
+      repo: 'Repo',
+      demo: 'Demo',
+      docs: 'Docs',
+      marketplace: 'Extension',
+      paper: 'Paper',
     },
     contributionCollaborative: 'Collaborative project with',
     contributionSolo: 'Individual work',
@@ -350,36 +344,6 @@ export const EN: Dictionary = {
         tests: { alt: 'Firmware tests', caption: 'Firmware and sensor validation.' },
       },
     },
-    fromzero: {
-      short: 'A web claw machine simulator modeled as a finite state machine.',
-      overview:
-        'FromZero simulates a claw machine with five zones, an attempt system, WASD controls and toy capture. All logic is modeled as an FSM and organized with MVC.',
-      challenge:
-        'Model a claw machine’s behavior as a clear FSM, separating model, view and controller.',
-      solution:
-        'JavaScript with object-oriented programming and MVC; the FSM controls zones, attempts, claw animation, capture and automatic reload.',
-      features: [
-        'Finite state machine.',
-        'Five zones: four playable and one delivery zone.',
-        'Attempt system and automatic reload.',
-        'WASD controls.',
-        'Claw animation and toy capture.',
-        'Model–view–controller separation.',
-      ],
-      architecture:
-        'WASD input → FSM → machine model → view (animation) → delivery zone. MVC separates logic from representation.',
-      contribution: 'Individual work.',
-      highlights: [
-        { value: '5', label: 'zones' },
-        { value: 'FSM', label: 'logic' },
-        { value: 'MVC', label: 'architecture' },
-      ],
-      gallery: {
-        game: { alt: 'FromZero game', caption: 'Overview of the claw machine.' },
-        claw: { alt: 'Claw animation', caption: 'Claw movement and toy capture.' },
-        zones: { alt: 'Play zones', caption: 'Four playable zones and the delivery zone.' },
-      },
-    },
     coindetector: {
       short:
         'An Android app that detects and counts Colombian 50, 100 and 200 peso coins in real time.',
@@ -444,36 +408,6 @@ export const EN: Dictionary = {
         sqlite: { alt: 'SQLite database', caption: 'Local record of readings and events.' },
         sms: { alt: 'SMS alert', caption: 'SMS notification sent on a risk event.' },
         prototype: { alt: 'Physical prototype', caption: 'Prototype assembly with sensors.' },
-      },
-    },
-    'dijkstra-web': {
-      short: 'An interactive web app to build graphs and visualize pathfinding algorithms.',
-      overview:
-        'Dijkstra Web lets you create and edit graphs, run Dijkstra and critical path, inspect matrices and export the result as JSON or PNG.',
-      challenge: 'Provide a visual, interactive tool to teach and explore graph algorithms.',
-      solution:
-        'JavaScript with Cytoscape.js for the graph, node and edge editing, random generation and exports.',
-      features: [
-        'Create and edit nodes and edges.',
-        'Dijkstra visualization.',
-        'Critical path analysis.',
-        'Adjacency and incidence matrices.',
-        'Random graph generation.',
-        'JSON import/export and PNG export.',
-      ],
-      architecture:
-        'Interactive editor → Cytoscape.js → graph algorithms → matrices and results; JSON/PNG export.',
-      contribution: 'Individual work.',
-      highlights: [
-        { value: '2', label: 'algorithms' },
-        { value: '2', label: 'matrices' },
-        { value: 'PNG/JSON', label: 'export' },
-      ],
-      gallery: {
-        editor: { alt: 'Graph editor', caption: 'Interactive node and edge editing.' },
-        dijkstra: { alt: 'Dijkstra path', caption: 'Dijkstra algorithm result on the graph.' },
-        matrices: { alt: 'Matrices', caption: 'Adjacency and incidence matrices.' },
-        critical: { alt: 'Critical path', caption: 'Critical path analysis.' },
       },
     },
     'line-following-robot': {
@@ -800,8 +734,7 @@ export const EN: Dictionary = {
   experience: {
     eyebrow: 'Career',
     title: 'Experience',
-    description:
-      'Research, professional development, publications and education. Each stage brought a different perspective on how to build systems.',
+    description: 'Professional roles in software development, hardware and systems integration.',
     kindLabels: {
       work: 'Experience',
       research: 'Research',
@@ -850,19 +783,6 @@ export const EN: Dictionary = {
         ],
         note: 'Collaborative project with Karen Castañeda.',
       },
-      kafe: {
-        period: 'February 2026 — November 2026',
-        title: 'Research & Development',
-        org: 'KAFE Reloaded · Universidad Sergio Arboleda',
-        description:
-          'Language, Machine Learning, Deep Learning and developer tools ecosystem built with ANTLR and Python.',
-        bullets: [
-          'DSL, grammar and compiler design.',
-          'ML and Deep Learning libraries.',
-          'Developer tools and agents.',
-        ],
-        note: 'Collaborative project with Karen Castañeda and Franklin González.',
-      },
       'salsas-wings': {
         period: 'January 2026 — May 2026',
         title: 'Full-Stack Developer',
@@ -876,68 +796,29 @@ export const EN: Dictionary = {
         ],
         note: 'Collaborative project with Karen Castañeda.',
       },
-      'ieee-colcom': {
-        period: '2023',
-        title: 'Co-author — IEEE Publication',
-        org: 'IEEE COLCOM 2023',
-        description: 'An IoT System for Telemedicine Utilizing Electrocardiogram Technology.',
-        bullets: [
-          'Authors: Josh López, Julián Lozada, Marco Terán, Ana Cediel and Maria Camila Tole.',
-          'Publication on an IoT telemedicine system with ECG.',
-        ],
-      },
-      leadership: {
-        period: '—',
-        title: 'Student Representative',
-        org: 'Board of Directors · Universidad Sergio Arboleda',
-        description: 'Student representation before the university Board of Directors.',
-        bullets: [],
-      },
-      'education-electronics': {
-        period: 'Cum Laude',
-        title: 'Electronic Engineering',
-        org: 'Universidad Sergio Arboleda',
-        description: 'Degree with Cum Laude distinction.',
-        bullets: [],
-      },
-      'education-cs-ai': {
-        period: 'In progress',
-        title: 'Computer Science & Artificial Intelligence',
-        org: 'Universidad Sergio Arboleda',
-        description: 'Studies in computer science and artificial intelligence.',
-        bullets: [],
-      },
-      award: {
-        period: '2023 — 2024',
-        title: 'Best Electronic Engineering Student',
-        org: 'Universidad Sergio Arboleda',
-        description:
-          'Recognition during the last four semesters of 2023–2024, with an average above 4.6.',
-        bullets: [],
-      },
     },
   },
   skills: {
     eyebrow: 'Capabilities',
     title: 'Skills',
-    description:
-      'Technologies, tools and foundations I use to design, build and integrate technology solutions.',
+    description: 'Languages, frameworks and soft skills I apply to software development.',
     titles: {
-      languages: 'Programming Languages',
-      frontend: 'Frontend Development',
-      backend: 'Backend Development',
-      ai: 'AI & Machine Learning',
-      compilers: 'Languages & Compilers',
-      cloud: 'Cloud & Data',
-      databases: 'Databases',
-      embedded: 'Embedded Systems & IoT',
-      tools: 'Engineering Tools',
-      'software-engineering': 'Software Engineering',
+      languages: 'Languages',
+      frameworks: 'Frameworks',
+      soft: 'Soft Skills',
+    },
+    softSkills: {
+      Communication: 'Communication',
+      Teamwork: 'Teamwork',
+      'Problem solving': 'Problem solving',
+      Ownership: 'Ownership',
+      Adaptability: 'Adaptability',
+      'Technical documentation': 'Technical documentation',
     },
     relatedTo: 'Related projects',
     usedIn: 'Used in',
     noProjects: 'Cross-cutting foundation',
-    hint: 'Each technology links to the projects where it was used.',
+    hint: 'Core technologies and soft skills.',
   },
   contact: {
     eyebrow: 'Contact',
@@ -953,7 +834,6 @@ export const EN: Dictionary = {
     responseNote: 'I usually reply within 24–48 hours.',
   },
   footer: {
-    tagline: 'I build technology that connects software, intelligence and the real world.',
     sections: 'Sections',
     connect: 'Connect',
     rights: 'All rights reserved.',

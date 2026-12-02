@@ -24,11 +24,17 @@ export class SkillsGridComponent {
   readonly dict = this.i18n.dict;
 
   readonly groups = computed<SkillGroupView[]>(() => {
-    const titles = this.dict().skills.titles;
+    const skills = this.dict().skills;
     return SKILLS.map((group) => ({
       id: group.id,
-      title: titles[group.id] ?? group.id,
-      items: group.items,
+      title: skills.titles[group.id] ?? group.id,
+      items:
+        group.id === 'soft'
+          ? group.items.map((item) => ({
+              ...item,
+              name: skills.softSkills[item.name] ?? item.name,
+            }))
+          : group.items,
     }));
   });
 

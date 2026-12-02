@@ -73,7 +73,6 @@ export interface Dictionary {
     profileCaption: string;
     imagePlaceholder: string;
     imageHint: string;
-    note: string;
   };
   focus: {
     eyebrow: string;
@@ -86,8 +85,7 @@ export interface Dictionary {
     eyebrow: string;
     title: string;
     description: string;
-    allProjects: string;
-    filters: Record<AreaId | 'all', string>;
+    filters: Record<AreaId, string>;
     showingPrefix: string;
     projectSingular: string;
     projectPlural: string;
@@ -108,6 +106,7 @@ export interface Dictionary {
       highlights: string;
     };
     linkLabels: Record<LinkKind, string>;
+    linkShortLabels: Record<LinkKind, string>;
     contributionCollaborative: string;
     contributionSolo: string;
     teamLabel: string;
@@ -135,6 +134,7 @@ export interface Dictionary {
     title: string;
     description: string;
     titles: Record<string, string>;
+    softSkills: Record<string, string>;
     relatedTo: string;
     usedIn: string;
     noProjects: string;
@@ -153,7 +153,6 @@ export interface Dictionary {
     responseNote: string;
   };
   footer: {
-    tagline: string;
     sections: string;
     connect: string;
     rights: string;

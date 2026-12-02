@@ -1,4 +1,21 @@
 <section id="home" class="hero">
+  <div class="hero-landscape" aria-hidden="true">
+    <svg viewBox="0 0 1440 520" preserveAspectRatio="xMidYMax slice">
+      <path
+        class="ridge ridge-far"
+        d="M0 430 L150 320 L300 372 L470 250 L620 336 L760 232 L930 352 L1090 268 L1240 360 L1440 292 L1440 520 L0 520 Z"
+      />
+      <path
+        class="ridge ridge-mid"
+        d="M0 472 L170 392 L330 438 L520 318 L700 424 L880 336 L1060 440 L1240 374 L1440 446 L1440 520 L0 520 Z"
+      />
+      <path
+        class="ridge ridge-near"
+        d="M0 508 L210 452 L400 492 L640 408 L860 488 L1080 430 L1290 494 L1440 462 L1440 520 L0 520 Z"
+      />
+    </svg>
+  </div>
+
   <div class="container hero-grid">
     <div class="hero-copy">
       <p class="eyebrow">{{ dict().hero.eyebrow }}</p>
@@ -29,32 +46,38 @@
           {{ dict().hero.meta.status }}
         </li>
       </ul>
-
-      <p class="hero-note">{{ dict().hero.note }}</p>
     </div>
 
-    <aside class="hero-card">
-      <div class="photo" [class.is-empty]="photoBroken()">
-        @if (!photoBroken()) {
-          <img
-            src="images/profile/josh-lopez.webp"
-            [alt]="dict().hero.profileAlt"
-            (error)="photoBroken.set(true)"
-          />
-        }
-        @if (photoBroken()) {
-          <div class="photo-placeholder">
-            <span class="ph-label">{{ dict().hero.imagePlaceholder }}</span>
-            <span class="ph-hint">{{ dict().hero.imageHint }}</span>
-          </div>
-        }
-        <span class="photo-grid" aria-hidden="true"></span>
+    <div class="hero-visual">
+      <div class="orbit-system" aria-hidden="true">
+        <span class="orbit orbit-a"></span>
+        <span class="orbit orbit-b"></span>
+        <span class="orbit orbit-c"></span>
+        <span class="orbit-core"></span>
       </div>
 
-      <div class="card-foot">
-        <strong>{{ dict().hero.profileCaption }}</strong>
-        <span class="card-role">{{ dict().hero.meta.status }}</span>
-      </div>
-    </aside>
+      <aside class="hero-card">
+        <div class="photo" [class.is-empty]="photoBroken()">
+          @if (!photoBroken()) {
+            <img
+              src="images/profile/josh-lopez.webp"
+              [alt]="dict().hero.profileAlt"
+              (error)="photoBroken.set(true)"
+            />
+          }
+          @if (photoBroken()) {
+            <div class="photo-placeholder">
+              <span class="ph-label">{{ dict().hero.imagePlaceholder }}</span>
+              <span class="ph-hint">{{ dict().hero.imageHint }}</span>
+            </div>
+          }
+          <span class="photo-grid" aria-hidden="true"></span>
+        </div>
+
+        <div class="card-foot">
+          <strong>{{ dict().hero.profileCaption }}</strong>
+        </div>
+      </aside>
+    </div>
   </div>
 </section>
